@@ -50,6 +50,7 @@ class TaskAPITests(APITestCase):
         status_response = self.client.get(status_url)
         self.assertEqual(status_response.status_code, status.HTTP_200_OK)
         self.assertEqual(status_response.data["task_id"], task_id)
+        self.assertEqual(status_response.data["message"], "Hello worker")
 
     def test_second_user_cannot_access_first_users_task(self):
         record = TaskRecord.objects.create(
